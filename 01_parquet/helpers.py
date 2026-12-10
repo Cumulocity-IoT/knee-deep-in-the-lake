@@ -361,7 +361,7 @@ def inspect(file_path: Path) -> None:
 
 def calculate_sizes(parquet_file: pq.ParquetFile):
     metadata = parquet_file.metadata
-    sizes = {parquet_file.schema[i].name: {'dict': 0, 'data': 0} for i in range(metadata.num_columns)}
+    sizes = {parquet_file.schema.column(i).path: {'dict': 0, 'data': 0} for i in range(metadata.num_columns)}
     for i in range(metadata.num_row_groups):
       rg = metadata.row_group(i)
       for col_idx in range(rg.num_columns):

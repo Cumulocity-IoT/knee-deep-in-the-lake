@@ -38,7 +38,9 @@ Since different programming languages use different optimization heuristics when
 
 ## Quick Start
 
-If you haven't already, download and install [Python](https://www.python.org/downloads/). There are several options to use the notebooks:
+If you haven't already, download and install [Python](https://www.python.org/downloads/). The notebooks need Python 3.11 to 3.14. Python 3.15 does not work yet: Daft only supports PyArrow versions that have no prebuilt packages for Python 3.15, so `pip` tries to compile PyArrow from source and fails.
+
+There are several options to use the notebooks:
 
 * From Visual Studio Code.
 * From Jupyter Lab.
@@ -48,7 +50,7 @@ If you haven't already, download and install [Python](https://www.python.org/dow
 To use the notebooks directly from Visual Studio Code:
 
 * Install the Python and Jupyter extensions from Microsoft in Visual Studio code.
-* Use "Python: Create environment" and make sure to check the "requirements.txt" file to install also the dependencies.
+* Use "Python: Create environment", select a Python interpreter between 3.11 and 3.14, and make sure to check the "requirements.txt" file to install also the dependencies.
 * Open `01_parquet/00_from_json_to_sql.ipynb` to begin.
 * Click "Run all" to run the notebook. You may be asked to select a runtime environment. Selct the ".venv" environment that you just created.
 
